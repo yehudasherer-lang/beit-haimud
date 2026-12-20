@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>בית העימוד</title>
+<meta name="description" content="סטודיו לעריכה, ניקוד ועימוד של דפי לימוד מספרי החפץ חיים">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📖%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;500;700&family=David+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fill:#f5f5f7;--ink:#1d1d1f;--l2:#6e6e73;--hair:#d2d2d7;--blue:#0066cc;--btn:#0071e3;--red:#d70015;--bar:rgba(255,255,255,.8);--serif:"Frank Ruhl Libre","David Libre",serif;--font:-apple-system,BlinkMacSystemFont,"Heebo","Segoe UI",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--fill:#1d1d1f;--ink:#f5f5f7;--l2:#a1a1a6;--hair:#424245;--blue:#2997ff;--red:#ff453a;--bar:rgba(0,0,0,.75)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 20px 0;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--hair)}
+header b{font:700 19px var(--serif)}
+.tb{display:flex;align-self:stretch}
+.tb button{min-height:0;height:100%;padding:0 16px;border-radius:0;color:var(--l2);font-size:14px;font-weight:500;border-bottom:2px solid transparent}
+.tb button:hover{background:none;color:var(--ink)}
+.tb button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+.lt{padding:48px 0 30px;margin-bottom:32px;border-bottom:4px double var(--hair)}
+.lt h1{margin:0;font:800 clamp(42px,8vw,64px)/1.05 var(--serif)}
+.lt p{margin:10px 0 0;font-size:19px;color:var(--l2)}
+.pv .lt{display:none}.pv main{padding-top:24px}
+#p1:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.ca{position:sticky;top:76px}
+@media(max-width:860px){#p1:not([hidden]){grid-template-columns:1fr;gap:28px}.ca{position:static}}
+h2{margin:0 0 10px;font:700 21px var(--serif)}
+.card{border:1px solid var(--hair);border-radius:14px;padding:4px 20px}
+.card.pad{padding:10px 20px 4px}
+details{border-top:1px solid var(--hair)}
+details:last-of-type{border-bottom:1px solid var(--hair)}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:58px;font:700 20px var(--serif);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--l2);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details .card{border:0;padding:0 0 14px;border-radius:0}
+button{font:inherit;font-size:15px;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--blue);cursor:pointer;transition:background .15s,opacity .15s}
+button:hover{background:var(--fill)}button:active{opacity:.5}button:disabled{opacity:.3;cursor:default}
+.bp{background:var(--btn);color:#fff;border-radius:99px;min-height:44px;padding:0 24px;font-weight:500}
+.bp:hover{background:var(--btn);filter:brightness(1.08)}
+.bd{color:var(--red)}
+.wide{display:block;width:100%;margin-top:22px;min-height:50px;font-size:17px}
+.wide.bd{background:none;font-size:15px;min-height:40px;margin-top:6px}
+.ic{width:36px;padding:0;display:grid;place-items:center}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--fill);border:0;border-radius:8px;padding:0 10px;min-height:36px;max-width:100%;caret-color:var(--btn)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--btn) 40%,transparent)}
+textarea{width:100%;min-height:340px;padding:4px 0;background:transparent;border-radius:0;font:20px/1.85 var(--serif);resize:vertical}
+textarea:focus{box-shadow:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:5px 0}
+.row label{flex:1;font-size:15px}
+.row input:not([type=checkbox]),.row select{width:50%;min-width:110px}
+.row input[type=number]{font-variant-numeric:tabular-nums}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:40px;height:24px;min-height:0;padding:0;border-radius:99px;background:rgba(120,120,128,.32);position:relative;cursor:pointer;transition:background .2s}
+input[type=checkbox]::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.3,.9,.3,1)}
+input[type=checkbox]:checked{background:#34c759}
+input[type=checkbox]:checked::after{transform:translateX(-16px)}
+.bar{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;padding:8px 0}
+.card>.bar{border-top:1px solid var(--hair)}.card>.bar:first-child{border:0}
+.bar input[type=search],.bar input[type=text]{flex:1;min-width:140px}
+.hint,#cnt,#qc{font-size:13px;color:var(--l2)}
+.hint{margin:0;padding:0 0 12px}
+progress{width:100%;height:4px;accent-color:var(--btn);margin:4px 0}
+.nav{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 0 8px}
+.nav b{font-size:15px;min-width:120px;text-align:center;font-variant-numeric:tabular-nums}
+#p2 .card.pad{border:0;padding:0}
+#st{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;margin:auto;width:fit-content;max-width:min(92vw,460px);padding:11px 18px;border-radius:12px;background:rgba(29,29,31,.94);color:#f5f5f7;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;text-align:center}
+#st:empty{display:none}
+.stage{background:var(--fill);border-radius:14px;padding:36px 12px;overflow:hidden;margin-bottom:24px}
+#vp{position:relative;margin:0 auto}
+.stage .p span:hover{background:color-mix(in srgb,var(--btn) 16%,transparent);border-radius:3px}
+.stage.mk .pg .v{background:rgba(0,113,227,.16)}.stage.mk .pg .t{background:rgba(255,149,0,.25)}.stage.mk .pg .o{background:rgba(52,199,89,.28)}
+button[aria-pressed=true]{background:var(--fill);font-weight:600}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:24px;width:min(92vw,500px);box-shadow:0 0 0 .5px var(--hair),0 24px 70px rgba(0,0,0,.35)}
+dialog[open]{animation:up .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+dialog::backdrop{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog h3{margin:0 0 14px;font:700 22px var(--serif)}
+dialog .bar{flex-direction:column;align-items:stretch;padding-bottom:0}
+dialog .bar button{min-height:46px;background:var(--fill);border-radius:12px}
+dialog .bar .bp{background:var(--btn);color:#fff}dialog .bar .bd{color:var(--red)}
+dialog textarea{background:var(--fill);border-radius:12px;padding:12px;font-size:18px}
+.opts label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px}
+.opts input{width:20px;min-height:0;accent-color:var(--btn)}
+.dw{font:700 28px/1.4 var(--serif);text-align:center;padding:14px;background:var(--fill);border-radius:12px;margin-bottom:10px}
+@media(max-width:640px){main{padding:0 16px 80px}header{padding-inline:8px}dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#mx{position:absolute;left:-99999px;top:0;visibility:hidden}
+#pr,#ps{display:none}
+.pg .p.sb{font-size:1.1em;font-weight:700;margin-bottom:.4em}
+/* הדף עצמו */
+.pg{background:#fff;color:#000;display:flex;flex-direction:column;direction:rtl;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.12);font-weight:var(--w)}
+.pg .hd,.pg .ft{display:flex;justify-content:space-between;flex:none;min-height:1.3em;font-size:.8em;color:#444}
+.pg .hd span:nth-child(2),.pg .pn{flex:1;text-align:center}
+.pg .ct{flex:none;text-align:center;font-weight:700;font-size:1.55em;line-height:1.2;margin:.35em 0 .5em}
+.pg .cols{flex:1;display:flex;gap:7mm;min-height:0;margin:.4em 0}
+.pg .col{flex:1;min-width:0;min-height:0;overflow:hidden}
+.pg.two .col+.col{border-inline-end:0;border-inline-start:.3pt solid #999;padding-inline-start:3.5mm;margin-inline-start:-3.5mm}
+.pg .p{text-align:justify;text-align-last:start}
+.pg .p.c{text-align:center;text-align-last:center}
+.pg .col>.p+.p{margin-top:var(--pg)}
+.pg .p span{cursor:pointer}
+.pg .o{font-weight:700}
+.pg .t{font-size:calc(var(--ns)*1em);color:#333}
+.pg.vs-soft .v{font-weight:calc(var(--w) + 150)}
+.pg.vs-small .v{font-size:.9em}
+.pg.vs-bold .v{font-weight:700}
+.pg.vs-font .v{font-family:"Noto Serif Hebrew","David Libre",serif}
+@media print{
+ body>:not(#pr){display:none!important}
+ #pr{display:block}
+ #pr .pg{break-after:page;box-shadow:none}
+}
+</style>
+<style id="ps"></style>
+</head>
+<body>
+<header><b>בית העימוד</b><nav class="tb" role="tablist" aria-label="שלבי העבודה"><button role="tab" id="t1" aria-selected="true">עריכה</button><button role="tab" id="t2" aria-selected="false">תצוגה מקדימה</button></nav><span></span></header>
+<main>
+<div class="lt"><h1>בית העימוד</h1><p>סטודיו לעריכה, ניקוד ועימוד של דפי לימוד בסגנון הספר התורני</p></div>
+
+<section id="p1">
+ <div class="ca">
+ <h2>טקסט הלימוד</h2>
+ <div class="card pad">
+  <textarea id="txt" data-k="text" aria-describedby="cnt" placeholder="הדביקו כאן את טקסט הלימוד. פסוק במירכאות ״…״, הערה בין כוכביות *…* או בתחילת שורה עם *"></textarea>
+  <div class="bar"><span id="cnt">0 תווים</span>
+   <button id="bs">טעינת דוגמה</button>
+   <button id="bn">ניקוד אוטומטי</button>
+   <button id="bu">הסרת ניקוד</button>
+   <button id="bc" class="bd">ניקוי טקסט</button></div>
+  <div class="bar"><input id="q" type="search" placeholder="חיפוש בטקסט" aria-label="חיפוש בטקסט"><button id="qp">הקודם</button><button id="qn">הבא</button><span id="qc"></span></div>
+  <progress id="np" hidden></progress>
+  <p class="hint">שורה שמתחילה ב״בו יבואר״ או ״עוד מעניין זה״ תמורכז אוטומטית.</p>
+ </div>
+ </div>
+ <div class="cb"><div id="cfg"></div>
+ <button class="bp wide" id="go">המשך לתצוגה מקדימה</button>
+ <button class="bd wide" id="rs">איפוס עיצוב לברירת המחדל</button></div>
+</section>
+
+<section id="p2" hidden>
+ <div class="card pad">
+  <div class="nav"><button class="ic" id="pv" aria-label="העמוד הקודם"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><b id="pgl" aria-live="polite">עמוד 1 מתוך 1</b><button class="ic" id="nx" aria-label="העמוד הבא"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div>
+  <div class="bar"><input id="fn" type="text" data-k="fname" placeholder="שם הקובץ" aria-label="שם הקובץ"><button id="mk" aria-pressed="false">סימון צבעוני</button><button class="bp" id="pdf">הורדה כ-PDF</button></div>
+  <p class="hint">בחלון ההדפסה בוחרים ״שמירה כ-PDF״. לחיצה על מילה משנה את סיווגה, ואפשר גם למחוק אותה.</p>
+ </div>
+ <div class="stage" id="stage"><div id="vp"></div></div>
+ <details open><summary>עריכה ידנית</summary>
+ <div class="card">
+  <div class="row"><label for="al">יישור הקטע המסומן</label><select id="al"><option value="right">ימין</option><option value="center">מרכז</option><option value="left">שמאל</option><option value="justify">לשני הצדדים</option></select></div>
+  <div class="row"><label for="dr">כיוון</label><select id="dr"><option value="rtl">מימין לשמאל</option><option value="ltr">משמאל לימין</option></select></div>
+  <div class="bar"><button id="ba">הפיכת הקטע המסומן לפסקה נפרדת</button><button id="bt">עריכת הטקסט</button><button id="br" class="bd">איפוס עריכות ידניות</button></div>
+ </div></details>
+</section>
+<p class="hint" style="text-align:center">נבנה על ידי איתמר ואקנין עבור הקבוצה ״חפץ חיים היומי״</p>
+</main>
+
+<div id="st" role="status" aria-live="polite"></div>
+<div id="mx"></div><div id="pr"></div>
+
+<dialog id="dg"><h3>עריכת קטע</h3><div class="dw" id="dw"></div>
+ <div class="opts">
+  <label><input type="radio" name="ty" value="n">טקסט רגיל</label>
+  <label><input type="radio" name="ty" value="v">פסוק או ציטוט</label>
+  <label><input type="radio" name="ty" value="t">הערה או מקור</label>
+  <label><input type="radio" name="ty" value="o">פתיחת פסקה</label>
+ </div>
+ <div class="bar"><button class="bp" id="dsv">שמירת סיווג</button><button class="bd" id="ddl">מחיקת מילה</button><button id="dcl">ביטול</button></div>
+</dialog>
+<dialog id="tx"><h3>עריכת הטקסט</h3><textarea id="te" aria-label="טקסט"></textarea>
+ <div class="bar"><button class="bp" id="tsv">שמירה ועדכון העימוד</button><button id="tcl">ביטול</button></div>
+</dialog>
+<dialog id="cf" role="alertdialog"><h3>לנקות את כל הטקסט?</h3><p class="hint">הפעולה תמחק גם את העריכות הידניות.</p>
+ <div class="bar"><button class="bd" id="cok">ניקוי</button><button id="ccl">ביטול</button></div>
+</dialog>
+
+<script>
+(()=>{
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='beit-haimud:draft:v1';
+let S={text:'',book:'',chapter:'',firstLetter:'א',showNum:true,page:'a4',cw:160,ch:230,cols:'1',margin:15,font:'frank',fsize:13,lh:1.5,weight:'400',hang:false,para:6,noteScale:80,noteStyle:'small',verseStyle:'soft',boldOpen:true,headR:'',headC:'',headL:'',footer:'',fname:'',chapterMode:'start',chapterWords:false,ov:{},bl:[]};
+const D0=JSON.parse(JSON.stringify(S));const DES=['page','cw','ch','cols','margin','font','fsize','lh','weight','hang','para','noteScale','noteStyle','verseStyle','boldOpen','headR','headC','headL','footer','showNum'];
+let loaded=false;
+try{const j=localStorage.getItem(KEY);if(j){Object.assign(S,JSON.parse(j));loaded=!!S.text}}catch(e){}
+if(typeof S.ov!=='object'||!S.ov)S.ov={};if(!Array.isArray(S.bl))S.bl=[];
+
+/* ---------- הגדרות ---------- */
+const FONTS={frank:"'Frank Ruhl Libre','Frank Ruhl',serif",noto:"'Noto Serif Hebrew',serif",david:"'David Libre','David',serif",vilna:"'Vilna','Frank Ruhl Libre',serif"};
+const SZ={a4:[210,297],a5:[148,210],b5:[176,250]};
+const CFG=[
+['פרטי ספר',[['book','שם הספר','text'],['chapter','שם הפרק או הסימן','text'],['chapterMode','מקום הדף בפרק','sel',[['start','תחילת פרק'],['cont','המשך פרק']]],['chapterWords','המרת מספר הפרק למילים (י״ג ← שלושה עשר)','check'],['firstLetter','אות עמוד ראשונה','text'],['showNum','הצגת מספור','check']]],
+['עיצוב ועימוד',[['page','גודל עמוד','sel',[['a4','A4'],['a5','A5'],['b5','B5'],['custom','מותאם אישית']]],['cw','רוחב מותאם (מ״מ)','num',0,1],['ch','גובה מותאם (מ״מ)','num',0,1],['cols','טורים','sel',[['1','טור אחד'],['2','שני טורים']]],['margin','שוליים (מ״מ)','num'],['font','גופן','sel',[['frank','פרנק ריהל'],['noto','נוטו סריף עברי'],['david','דוד'],['vilna','וילנא']]],['fsize','גודל טקסט (נק׳)','num','0.5'],['lh','מרווח שורות','num','0.05'],['weight','הדגשת גוף הטקסט','sel',[['400','רגיל'],['500','מודגש קלות'],['700','מודגש']]],['hang','הזחת השורה השנייה מתחת למילה הראשונה','check'],['para','מרווח פסקאות (נק׳)','num']]],
+['הערות ופסוקים',[['noteScale','גודל הערות (%)','num'],['noteStyle','סגנון הערות','sel',[['foot','הערות שוליים'],['small','מוקטן בגוף הטקסט'],['paren','סוגריים רגילים']]],['verseStyle','סגנון פסוקים','sel',[['soft','הדגשה עדינה'],['small','מוקטן'],['normal','גודל רגיל'],['bold','הדגשה'],['font','גופן שונה'],['center','שורה ממורכזת']]],['boldOpen','הדגשת מילת פתיחה','check']]],
+['כותרות',[['headR','כותרת עליונה – ימין','text'],['headC','כותרת עליונה – מרכז','text'],['headL','כותרת עליונה – שמאל','text'],['footer','כותרת תחתונה','text']]]];
+(()=>{const root=$('#cfg');CFG.forEach(([h,rows])=>{const c=document.createElement('div');c.className='card';const g=document.createElement('details');g.open=root.children.length<2;g.innerHTML='<summary>'+esc(h)+'</summary>';g.append(c);rows.forEach(([k,l,t,o,cust])=>{
+ const r=document.createElement('div');r.className='row';if(cust)r.dataset.cust=1;const id='f_'+k;
+ let ctl;if(t==='sel'){ctl=document.createElement('select');o.forEach(([v,n])=>ctl.add(new Option(n,v)))}
+ else{ctl=document.createElement('input');ctl.type=t==='check'?'checkbox':t==='num'?'number':'text';if(t==='num'){ctl.step=o||'1';ctl.inputMode='decimal'}}
+ ctl.id=id;ctl.dataset.k=k;const lb=document.createElement('label');lb.htmlFor=id;lb.textContent=l;r.append(lb,ctl);c.append(r)});root.append(g)})})();
+function sync(){document.querySelectorAll('[data-cust]').forEach(r=>r.hidden=S.page!=='custom')}
+let sv,dirty=false;
+function flush(){try{localStorage.setItem(KEY,JSON.stringify(S));dirty=false}catch(e){toast('לא הצלחתי לשמור את הטיוטה. מנסה שוב…',6000);clearTimeout(sv);sv=setTimeout(flush,5000)}}
+function save(){dirty=true;clearTimeout(sv);sv=setTimeout(flush,300)}
+addEventListener('beforeunload',e=>{if(dirty){flush();if(dirty){e.preventDefault();e.returnValue=''}}});
+function count(){$('#cnt').textContent=S.text.length.toLocaleString('he-IL')+' תווים'}
+function toast(m,ms){const e=$('#st');e.textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>e.textContent='',ms||3500)}
+function bind(){document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;
+ if(el.type==='checkbox')el.checked=!!S[k];else el.value=S[k];
+ if(el._b)return;el._b=1;el.addEventListener('input',()=>{S[k]=el.type==='checkbox'?el.checked:el.type==='number'?(parseFloat(el.value)||0):el.value;
+  if(k==='text'){S.ov={};S.bl=[];count()}if(k==='page')sync();save()})})}
+function setText(t,keep){S.text=t;if(!keep){S.ov={};S.bl=[]}$('#txt').value=t;count();save()}
+
+/* ---------- גימטריה ---------- */
+const GV=[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
+const GM=Object.fromEntries(GV.map(([v,c])=>[c,v]));
+function heb(n){if(n<1)return'';let s='',x=n;const r=x%100,sp=r===15||r===16;if(sp)x-=r;
+ for(const[v,c]of GV)while(x>=v){s+=c;x-=v}
+ if(sp)s+=r===15?'טו':'טז';
+ return s.length>1?s.slice(0,-1)+'״'+s.slice(-1):s+'׳'}
+function nw(n){const U=['','אחד','שניים','שלושה','ארבעה','חמישה','שישה','שבעה','שמונה','תשעה'],T=['','','עשרים','שלושים','ארבעים','חמישים','שישים','שבעים','שמונים','תשעים'],H=['','מאה','מאתיים','שלוש מאות','ארבע מאות','חמש מאות','שש מאות','שבע מאות','שמונה מאות','תשע מאות'];
+ const h=Math.floor(n/100),r=n%100,p=[];if(h)p.push(H[h]);
+ if(r>=10&&r<20)p.push(r===10?'עשרה':r===12?'שנים עשר':U[r-10]+' עשר');
+ else{if(r>=20)p.push(T[Math.floor(r/10)]);if(r%10)p.push(U[r%10])}
+ return p.map((x,i)=>i&&i===p.length-1?'ו'+x:x).join(' ')}
+function chTitle(){const c=S.chapter;if(!S.chapterWords)return c;
+ return c.split(/(\s+)/).map(x=>{const y=x.replace(/"/g,'״').replace(/'/g,'׳'),m=y.replace(/[׳״]/g,'');
+  if(!/^[א-ת]{1,4}$/.test(m))return x;const n=unheb(m);return n<=999&&heb(n)===y?nw(n):x}).join('')}
+const unheb=s=>[...String(s)].reduce((a,c)=>a+(GM[c]||0),0)||1;
+
+/* ---------- ניתוח הטקסט ---------- */
+const NIK=/[\u0591-\u05C7]/g,NK1=/[\u0591-\u05C7]/;
+const OPEN=/^(בו יבואר|עוד מעניין זה)/;
+const RE=/((?<=^|[\s(])(?:״[^״\n]+?״|"[^"\n]+?"|“[^”\n]+?”)(?=[\s.,;:!?)]|$)|\*[^*\n]+\*)/;
+function parse(){
+ const out=[];
+ S.text.split('\n').forEach((raw,li)=>{
+  const line=raw.trim();if(!line)return;
+  const words=[];let w=0,center=false;
+  const add=(txt,ty)=>txt.split(/\s+/).filter(Boolean).forEach(t=>{const o=S.ov[li+':'+w];const i=w++;if(o==='del')return;words.push({t,ty:o||ty,w:i,ov:!!o})});
+  if(OPEN.test(line.replace(NIK,''))){center=true;add(line,'n')}
+  else if(line[0]==='*'&&((line.match(/\*/g)||[]).length===1||/^\*\s/.test(line)))add(line.slice(1),'t');
+  else line.split(RE).forEach((p,i)=>{if(!p)return;
+   if(i%2===0)add(p,'n');else if(p[0]==='*')add(p.slice(1,-1),'t');else add(p,'v')});
+  if(!words.length)return;
+  const cuts=[];
+  S.bl.filter(b=>b.li===li).forEach(b=>cuts.push(b.a,b.b+1));
+  if(S.verseStyle==='center'&&!center)words.forEach((x,i)=>{if(i&&(x.ty==='v')!==(words[i-1].ty==='v'))cuts.push(x.w)});
+  const reg=x=>cuts.filter(c=>c<=x.w).length;
+  const subs=[];words.forEach((x,i)=>{if(!i||reg(x)!==reg(words[i-1]))subs.push([]);subs[subs.length-1].push(x)});
+  subs.forEach((sub,n)=>{
+   const b=S.bl.find(b=>b.li===li&&sub[0].w>=b.a&&sub[0].w<=b.b);
+   const c=center||(S.verseStyle==='center'&&sub.every(x=>x.ty==='v'));
+   if(S.boldOpen&&n===0&&!c&&!sub[0].ov&&sub[0].ty==='n')sub[0].ty='o';
+   out.push({li,words:sub,c,sub:center&&!out.length&&n===0&&S.chapterMode!=='cont'&&!!S.chapter,align:b&&b.align,dir:b&&b.dir})});
+ });
+ return out}
+
+/* ---------- עימוד ---------- */
+let pages=[],cur=0;
+function dims(){return S.page==='custom'?[Math.max(60,+S.cw||0),Math.max(60,+S.ch||0)]:SZ[S.page]||SZ.a4}
+function newPage(first){
+ const [W,H]=dims(),pg=document.createElement('div'),cols=+S.cols===2?2:1;
+ pg.className='pg vs-'+S.verseStyle+(cols===2?' two':'');
+ const m=Math.min(Math.max(+S.margin||0,0),Math.min(W,H)/3);
+ pg.style.cssText=`width:${W}mm;height:${H}mm;padding:${m}mm;font-family:${FONTS[S.font]||FONTS.frank};font-size:${Math.max(6,+S.fsize||13)}pt;line-height:${Math.max(1,+S.lh||1.5)};--w:${S.weight};--pg:${Math.max(0,+S.para||0)}pt;--ns:${S.noteStyle==='paren'?1:Math.max(.4,(+S.noteScale||80)/100)}`;
+ pg.innerHTML=`<div class="hd"><span>${esc(S.headR||S.book)}</span><span>${esc(S.headC)}</span><span>${esc(S.headL)}</span></div>${first&&S.chapter&&S.chapterMode!=='cont'?`<div class="ct">${esc(chTitle())}</div>`:''}<div class="cols">${'<div class="col"></div>'.repeat(cols)}</div><div class="ft"><span></span><span class="pn"></span><span>${esc(S.footer)}</span></div>`;
+ $('#mx').append(pg);pg._c=[...pg.querySelectorAll('.col')];return pg}
+function mk(P,a,b){
+ const d=document.createElement('div');d.className='p'+(P.c?' c':'')+(P.sub?' sb':'');
+ if(P.align){d.style.textAlign=P.align;d.style.textAlignLast=P.align==='justify'?'start':P.align}
+ if(P.dir)d.dir=P.dir;
+ d.innerHTML=P.words.slice(a,b).map((x,j)=>{const i=a+j,pv=P.words[i-1],nx=P.words[i+1];let t=x.t;
+  if(x.ty==='t'&&S.noteStyle!=='small'){const [o,c]=S.noteStyle==='foot'?['[',']']:['(',')'];if(!pv||pv.ty!=='t')t=o+t;if(!nx||nx.ty!=='t')t+=c}
+  return `<span class="${x.ty}" data-l="${P.li}" data-w="${x.w}">${esc(t)}</span>`}).join(' ');
+ return d}
+function put(col,P,a,b){const d=mk(P,a,b);col.append(d);
+ if(S.hang&&a===0&&!P.c&&!P.align){const w=d.firstElementChild.offsetWidth+3;d.style.paddingInlineStart=w+'px';d.style.textIndent='-'+w+'px'}
+ return d}
+const over=c=>c.scrollHeight>c.clientHeight+1;
+function build(){
+ pages=[];const mx=$('#mx');mx.replaceChildren();
+ let pg=newPage(true),ci=0;
+ const next=()=>{ci++;if(ci>=pg._c.length){pg.remove();pages.push(pg);pg=newPage(false);ci=0}};
+ for(const P of parse()){const n=P.words.length;let a=0;
+  while(a<n){const col=pg._c[ci],d=put(col,P,a,n);
+   if(!over(col))break;
+   d.remove();
+   let lo=0,hi=n-a-1;
+   while(lo<hi){const m=(lo+hi+1)>>1,t=put(col,P,a,a+m),ok=!over(col);t.remove();if(ok)lo=m;else hi=m-1}
+   if(lo===0&&!col.childElementCount)lo=1;
+   if(lo>0){put(col,P,a,a+lo);a+=lo}
+   next()}}
+ pg.remove();pages.push(pg);
+ const st=unheb(S.firstLetter);
+ pages.forEach((p,i)=>p.querySelector('.pn').textContent=S.showNum?heb(st+i):'');
+ cur=Math.min(cur,pages.length-1);show();
+ if(document.fonts&&document.fonts.status==='loading')document.fonts.ready.then(()=>{if($('#p2').hidden===false)build()})}
+function show(){
+ const el=pages[cur].cloneNode(true),h=$('#vp');h.replaceChildren(el);
+ const k=Math.min(1,($('#stage').clientWidth-24-16)/el.offsetWidth||1);
+ el.style.cssText+=`;transform:scale(${k});transform-origin:top right;position:absolute;top:0;right:0`;
+ h.style.width=el.offsetWidth*k+'px';h.style.height=el.offsetHeight*k+'px';
+ $('#pgl').textContent=`עמוד ${cur+1} מתוך ${pages.length}`;
+ $('#pv').disabled=cur===0;$('#nx').disabled=cur>=pages.length-1}
+
+/* ---------- ניווט בין שלבים ---------- */
+function go(n){const two=n===2;$('#p1').hidden=two;document.body.classList.toggle('pv',two);$('#p2').hidden=!two;
+ $('#t1').setAttribute('aria-selected',!two);$('#t2').setAttribute('aria-selected',two);
+ history.replaceState(null,'',two?'#preview':'#edit');
+ if(two){if(!S.text.trim())toast('עוד אין טקסט – הדביקו טקסט בשלב 1');build()}scrollTo(0,0)}
+$('#t1').onclick=()=>go(1);$('#t2').onclick=$('#go').onclick=()=>go(2);
+$('#pv').onclick=()=>{if(cur>0){cur--;show()}};
+$('#nx').onclick=()=>{if(cur<pages.length-1){cur++;show()}};
+addEventListener('resize',()=>{if(!$('#p2').hidden&&pages.length)show()});
+
+/* ---------- כלי הטקסט ---------- */
+$('#bs').onclick=()=>{setText(`בו יבואר איסור לשון הרע מן התורה
+כתיב ״לא תלך רכיל בעמיך״ *ויקרא י״ט, ט״ז* וכל המספר בגנות חברו עובר על לאו זה, אפילו אם הדברים אמת. ויש להזהר מאוד בדבר, כי כוחו של הדיבור גדול מאוד, ומילה אחת יכולה להרוס שם טוב של אדם.
+* הערה: ועיין בכלל א׳ שהאריך בפרטי הדין.
+עוד מעניין זה
+והזהירה התורה גם על שמירת הפה והלשון, וכתיב ״שומר פיו ולשונו שומר מצרות נפשו״ *משלי כ״א, כ״ג* ולכן יזהר האדם בדבריו בכל עת.`);
+ if(!S.book){S.book='חפץ חיים';S.chapter='כלל א׳';bind();}toast('הדוגמה נטענה')};
+$('#bu').onclick=()=>{setText(S.text.replace(NIK,''),true);toast('הניקוד הוסר')};
+$('#bc').onclick=()=>$('#cf').showModal();
+$('#ccl').onclick=()=>$('#cf').close();
+$('#cok').onclick=()=>{setText('');$('#cf').close();toast('הטקסט נוקה')};
+const hasV=w=>/[\u05B0-\u05BB\u05C7]/.test(w),needV=w=>/[א-ת]{2,}/.test(w.replace(NIK,''))&&!hasV(w);
+async function nik(src){
+ const r=await fetch('https://nakdan-5-0.loadbalancer.dicta.org.il/api',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({task:'nakdan',genre:'modern',data:src,addmorph:true,matchpartial:true,keepmetagim:false,keepqq:false})});
+ if(!r.ok)throw new Error('http');const j=await r.json(),arr=Array.isArray(j)?j:j.data;
+ return arr.map(it=>{if(it.sep)return it.word;let o=it.options&&it.options[0];if(Array.isArray(o))o=o[0];return String(o||it.word).replace(/\|/g,'')}).join('')}
+function merge(o,res){const wb=res.split(/\s+/).filter(Boolean);if(o.split(/\s+/).filter(Boolean).length!==wb.length)throw new Error('len');
+ let k=0;return o.replace(/\S+/g,w=>{const r=wb[k++];return hasV(w)||r.replace(NIK,'')!==w.replace(NIK,'')?w:r})}
+function chunks(t){const o=[];let c='';t.split('\n').forEach(l=>{if(c&&c.length+l.length>1200){o.push(c);c=''}c+=(c?'\n':'')+l});if(c)o.push(c);return o}
+$('#bn').onclick=async()=>{
+ const b=$('#bn'),pr=$('#np');if(!S.text.trim()){toast('אין טקסט לנקד');return}
+ const cs=chunks(S.text),out=[];let fail=0;b.disabled=true;pr.hidden=false;pr.max=cs.length;pr.value=0;
+ for(let i=0;i<cs.length;i++){b.textContent=`מנקד ${i+1} מתוך ${cs.length}`;let r=null;
+  for(let t=0;t<2&&r===null;t++){try{r=merge(cs[i],await nik(cs[i].replace(NIK,'')))}catch(e){}}
+  if(r===null){r=cs[i];fail++}out.push(r);pr.value=i+1}
+ pr.hidden=true;b.disabled=false;b.textContent='ניקוד אוטומטי';
+ if(fail===cs.length){toast(navigator.onLine?'שירות הניקוד לא החזיר תשובה תקינה. הטקסט לא השתנה, נסו שוב.':'אין חיבור לרשת. הניקוד האוטומטי דורש אינטרנט.',6000);return}
+ const res=out.join('\n');setText(res,true);
+ const left=(res.match(/\S+/g)||[]).filter(needV).length;
+ toast(`הניקוד הושלם. ${left?left+' מילים נשארו בלי ניקוד תנועות':'לכל המילים יש ניקוד'}${fail?`; ${fail} מקטעים נכשלו ונשארו כמו שהיו`:''}.`,7000)};
+let hi=-1;
+function find(d){const q=$('#q').value.replace(NIK,'').trim();if(!q)return;
+ const t=S.text,m=[];let s='';for(let i=0;i<t.length;i++)if(!NK1.test(t[i])){s+=t[i];m.push(i)}
+ const hits=[];for(let i=s.indexOf(q);i>=0;i=s.indexOf(q,i+1))hits.push(i);
+ if(!hits.length){$('#qc').textContent='לא נמצא';hi=-1;return}
+ hi=hi<0?(d>0?0:hits.length-1):(hi+d+hits.length)%hits.length;
+ const a=m[hits[hi]];let e=m[hits[hi]+q.length-1]+1;while(e<t.length&&NK1.test(t[e]))e++;
+ const x=$('#txt');x.focus();x.setSelectionRange(a,e);$('#qc').textContent=`${hi+1} מתוך ${hits.length}`}
+$('#qn').onclick=()=>find(1);$('#qp').onclick=()=>find(-1);
+$('#q').addEventListener('input',()=>{hi=-1;$('#qc').textContent=''});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')find(e.shiftKey?-1:1)});
+$('#rs').onclick=()=>{DES.forEach(k=>S[k]=D0[k]);bind();sync();save();toast('העיצוב אופס. הטקסט ופרטי הספר נשארו.')};
+$('#mk').onclick=e=>{const on=$('#stage').classList.toggle('mk');e.currentTarget.setAttribute('aria-pressed',on)};
+
+/* ---------- PDF ---------- */
+const fname=()=>S.fname.trim()||[S.book,S.chapter].filter(Boolean).join(' - ')||'דף לימוד';
+$('#fn').placeholder='שם הקובץ (ברירת מחדל: ספר ופרק)';
+$('#pdf').onclick=()=>{if(!pages.length)build();
+ $('#pr').replaceChildren(...pages.map(p=>p.cloneNode(true)));
+ const [w,h]=dims();$('#ps').textContent=`@page{size:${w}mm ${h}mm;margin:0}`;
+ const t=document.title;document.title=fname();
+ addEventListener('afterprint',()=>{document.title=t;$('#pr').replaceChildren()},{once:true});
+ print()};
+
+/* ---------- עריכה ידנית ---------- */
+let sel=null,ed=null;
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;const r=s.getRangeAt(0);
+ const f=n=>{n=n.nodeType===3?n.parentElement:n;return n&&(n.closest('[data-w]')||n.querySelector('[data-w]'))};
+ const a=f(r.startContainer),b=f(r.endContainer);
+ if(a&&b&&$('#vp').contains(a)&&a.dataset.l===b.dataset.l){const x=+a.dataset.w,y=+b.dataset.w;sel={li:+a.dataset.l,a:Math.min(x,y),b:Math.max(x,y)}}});
+$('#ba').onclick=()=>{if(!sel){toast('סמנו קודם קטע בתצוגה המקדימה');return}
+ S.bl=S.bl.filter(b=>!(b.li===sel.li&&b.a<=sel.b&&b.b>=sel.a));
+ S.bl.push({li:sel.li,a:sel.a,b:sel.b,align:$('#al').value,dir:$('#dr').value});sel=null;save();build();toast('הקטע הוצג כפסקה נפרדת')};
+$('#br').onclick=()=>{S.ov={};S.bl=[];save();build();toast('העריכות הידניות אופסו')};
+$('#vp').addEventListener('click',e=>{
+ if(!getSelection().isCollapsed)return;const s=e.target.closest('[data-w]');if(!s)return;
+ ed=s;$('#dw').textContent=s.textContent;
+ const ty=['n','v','t','o'].find(c=>s.classList.contains(c))||'n';
+ document.querySelector(`input[name=ty][value=${ty}]`).checked=true;$('#dg').showModal()});
+$('#dcl').onclick=()=>$('#dg').close();
+$('#dsv').onclick=()=>{const ty=document.querySelector('input[name=ty]:checked').value,cls=[...ed.classList].find(c=>'nvto'.includes(c));
+ let run=[ed],p=ed.previousElementSibling,n=ed.nextElementSibling;
+ while(p&&p.classList.contains(cls)){run.push(p);p=p.previousElementSibling}
+ while(n&&n.classList.contains(cls)){run.push(n);n=n.nextElementSibling}
+ run.forEach(s=>S.ov[s.dataset.l+':'+s.dataset.w]=ty);$('#dg').close();save();build()};
+$('#ddl').onclick=()=>{S.ov[ed.dataset.l+':'+ed.dataset.w]='del';$('#dg').close();save();build()};
+$('#bt').onclick=()=>{$('#te').value=S.text;$('#tx').showModal()};
+$('#tcl').onclick=()=>$('#tx').close();
+$('#tsv').onclick=()=>{setText($('#te').value);$('#tx').close();build();toast('העימוד עודכן')};
+
+/* ---------- אתחול ---------- */
+bind();sync();count();addEventListener('scroll',()=>document.body.classList.toggle('sc',scrollY>40),{passive:true});
+if(loaded)toast('הטיוטה האחרונה נטענה');
+if(location.hash==='#preview')go(2);
+})();
+</script>
+</body>
+</html>
